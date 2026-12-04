@@ -32,7 +32,7 @@ const TEMPLATES = {
       ['rooms', 'Chambres'],
       ['adults', 'Adultes'],
       ['children', 'Enfants'],
-      ['roomId', 'Chambre souhaitée'],
+      ['roomName', 'Chambre souhaitée'],
     ],
     subject: ({ name, checkIn, checkOut }) =>
       `Demande de réservation de ${name} (${formatDate(checkIn)} au ${formatDate(checkOut)})`,
