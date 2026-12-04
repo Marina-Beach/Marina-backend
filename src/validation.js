@@ -60,6 +60,8 @@ const validators = {
     if (checkOut <= checkIn) {
       throw new ValidationError('La date de départ doit être après la date d’arrivée.')
     }
+    const roomId = cleanText(data.roomId, 'Chambre', { max: 50, required: false })
+    const roomName = cleanText(data.roomName, 'Nom de chambre', { max: 100, required: false })
     return {
       name: cleanText(data.name, 'Nom', { max: 100 }),
       email: cleanEmail(data.email),
@@ -69,7 +71,8 @@ const validators = {
       rooms: cleanInteger(data.rooms, 'Nombre de chambres', { min: 1, max: 10 }),
       adults: cleanInteger(data.adults, 'Nombre d’adultes', { min: 1, max: 20 }),
       children: cleanInteger(data.children ?? 0, 'Nombre d’enfants', { min: 0, max: 20 }),
-      roomId: cleanText(data.roomId, 'Chambre', { max: 50, required: false }),
+      roomId,
+      roomName: roomName || roomId,
     }
   },
 

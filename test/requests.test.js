@@ -56,6 +56,7 @@ const validReservation = {
     adults: 2,
     children: 0,
     roomId: 'suite',
+    roomName: 'Suite Marina',
   },
 }
 
@@ -135,6 +136,8 @@ test('valid reservation is sent', async () => {
     assert.equal(result.status, 201)
     assert.match(server.sent[0].subject, /10\/12\/2026/)
     assert.match(server.sent[0].html, /Chambre souhaitée/)
+    assert.match(server.sent[0].html, /Suite Marina/)
+    assert.doesNotMatch(server.sent[0].html, /suite/)
   } finally {
     await server.close()
   }
